@@ -1,0 +1,362 @@
+@import url('https://fonts.googleapis.com/css2?family=Glacial+Indifference:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    color: white;
+    overflow-x: auto;
+}
+
+.title-container {
+    background: linear-gradient(90deg, #fa717b, #bc5d5e, #dd0430, #fd0203, #910101);
+    width: 100%;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    padding: 20px;
+}
+
+.main-title {
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    font-weight: 700;
+    color: white;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    line-height: 1.2;
+    word-wrap: break-word;
+    width: 100%;
+    text-align: center;
+}
+
+.visualization-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    height: calc(100vh - 200px);
+    min-height: 600px;
+    overflow-y: auto;
+}
+
+.axis-labels {
+    display: flex;
+    align-items: flex-start;
+    height: 100%;
+    width: 100%;
+}
+
+.y-axis-label {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    font-weight: 700;
+    color: white;
+    font-size: clamp(1.5rem, 2.5vw, 2.0rem);     /* Same size as Runtime title */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    position: fixed;           /* Completely fixed to viewport */
+    left: 20px;               /* Distance from left edge of screen */
+    top: 300px;               /* Distance from top of screen */
+    z-index: 1000;            /* Higher z-index to appear above legend */
+    height: auto;             /* Don't inherit parent height */
+}
+
+.chart-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin-left: 40px;        /* Change this to move entire table horizontally */
+}
+
+.table-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+}
+
+.table-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;      /* Controls gap between X-axis title and table+labels */
+}
+
+.x-axis-label {
+    text-align: center;
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    font-weight: 700;
+    color: white;
+    font-size: clamp(1.3rem, 2vw, 1.5rem);
+    margin-bottom: 60px;      /* Change this to move ONLY the title up/down */
+    margin-left: 100px;
+    width: 420px;
+}
+
+.table-with-labels {
+    display: flex;
+    flex-direction: column;
+    margin-top: -50px;        /* Change this to move runtime labels + table together */
+}
+
+.runtime-labels {
+    margin-left: 100px;       /* Offset to align with table columns */
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    margin-bottom: 5px;       /* Small gap between runtime labels and table */
+}
+
+.table-content {
+    display: flex;
+    align-items: flex-start;
+}
+
+.runtime-label {
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    font-weight: 400;
+    color: white;
+    font-size: clamp(0.7rem, 1.2vw, 1rem);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 35px;
+    border: none;
+    box-sizing: border-box;
+}
+
+.genre-labels {
+    display: flex;
+    flex-direction: column;
+    margin-right: 15px;
+    width: 85px;
+}
+
+.genre-label {
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    font-weight: 400;
+    color: white;
+    font-size: clamp(0.7rem, 1.3vw, 1.1rem);
+    text-align: right;
+    padding: 2px 8px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    transform: none;
+    position: static;
+}
+
+#data-table {
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+
+#data-table td {
+    border: 1px solid black;
+    width: 60px;
+    height: 60px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+#data-table td.selected {
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.legend-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: black;
+    width: 400px;
+    margin: 0 auto 0 180px;          /* Change this line to move horizontally */
+}
+
+.legend-title {
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+}
+
+.legend-circles {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.legend-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+
+.legend-labels {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    font-weight: 400;
+    color: white;
+    font-size: clamp(0.6rem, 1vw, 0.75rem);
+    text-align: center;
+}
+
+.legend-label {
+    text-align: center;
+    white-space: nowrap;
+    width: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tooltip styles */
+.tooltip {
+    position: fixed;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: black;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    z-index: 1000;
+    display: none;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+}
+
+.tooltip-line {
+    margin: 2px 0;
+}
+
+.tooltip-number {
+    font-weight: 700;
+}
+
+/* Full-screen intro video styles */
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: black;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1s ease-out;
+}
+
+.video-overlay.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro-video {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+}
+
+/* Simple grouping wrapper - change transform to resize grouped elements together */
+.grouped-elements {
+    transform: scale(1);      /* Change this to resize grouped elements */
+}
+
+/* Group just the x-axis elements */
+.grouped-x-axis {
+    transform: scale(1);      /* Change this to resize Runtime title + x-axis labels together */
+}
+
+/* Counts Table Styles */
+.counts-table-container {
+    position: fixed;
+    top: 280px;              /* Align with main table */
+    right: 50px;             /* Decent space from right edge */
+    width: 300px;            /* Fixed width */
+    height: calc(100vh - 320px); /* Match main table height */
+    background-color: rgba(0,0,0,0.8); /* Semi-transparent background for visibility */
+    z-index: 100;
+    overflow-y: auto;        /* Scroll only within this container */
+    border: 2px solid white; /* Temporary border to see if it's there */
+}
+
+.counts-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid white;
+    background-color: transparent;
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+}
+
+.counts-header {
+    background-color: #dd0430;
+    color: white;
+    font-weight: 700;
+    text-align: center;
+    padding: 10px;
+    font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+    border: 1px solid white;
+}
+
+.counts-table tbody tr {
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+.counts-table tbody td {
+    border: 1px solid white;
+    padding: 8px;
+    color: black;
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    font-size: clamp(0.7rem, 1vw, 0.9rem);
+    vertical-align: top;
+}
+
+.movie-title {
+    text-align: left;
+    font-weight: 400;
+    width: 60%;
+}
+
+.movie-views {
+    text-align: right;
+    font-weight: 700;
+    width: 40%;
+}
+
+.counts-table-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.counts-table-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.counts-table-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+/* Hide main content initially */
+body.video-playing {
+    overflow: hidden;
+}
