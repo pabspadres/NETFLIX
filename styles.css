@@ -1,5 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Glacial+Indifference:wght@400;700&display=swap');
 
+@font-face {
+    font-family: 'Netflix-Bold';
+    src: url('Netflix-Bold.otf') format('opentype');
+    font-weight: bold;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Netflix-Light';
+    src: url('Netflix-Light.otf') format('opentype');
+    font-weight: 300;
+    font-display: swap;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -11,42 +25,43 @@ body {
     font-family: 'Glacial Indifference', Arial, sans-serif;
     color: white;
     overflow-x: auto;
+    padding-bottom: 100px;
 }
 
 .title-container {
-    background: linear-gradient(90deg, #fa717b, #bc5d5e, #dd0430, #fd0203, #910101);
     width: 100%;
-    min-height: 80px;
-    display: flex;
-    align-items: center;
-    padding: 20px;
-}
-
-.main-title {
-    font-family: 'Glacial Indifference', Arial, sans-serif;
-    font-weight: 700;
-    color: white;
-    font-size: clamp(1.5rem, 4vw, 3rem);
-    line-height: 1.2;
-    word-wrap: break-word;
-    width: 100%;
+    padding: 40px 20px;
     text-align: center;
 }
 
-.visualization-container {
-    display: flex;
-    justify-content: center;
-    padding: 20px;
-    height: calc(100vh - 200px);
-    min-height: 600px;
-    overflow-y: auto;
+.main-title {
+    font-family: 'Netflix-Bold', 'Glacial Indifference', Arial, sans-serif;
+    font-weight: bold;
+    color: white;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.2;
 }
 
-.axis-labels {
+.metrics-highlight {
+    color: #fd0203;
+}
+
+/* Main Layout */
+.main-layout {
     display: flex;
-    align-items: flex-start;
-    height: 100%;
-    width: 100%;
+    height: calc(100vh - 200px);
+    min-height: 600px;
+    padding: 20px;
+    gap: 20px;
+    margin-bottom: -200px; /* Pull the next section up */
+}
+
+/* Chart Section (65% width) */
+.chart-section {
+    width: 65%;
+    display: flex;
+    position: relative;
+    padding-right: 40px; /* More space between grid and counts table */
 }
 
 .y-axis-label {
@@ -56,117 +71,122 @@ body {
     font-family: 'Glacial Indifference', Arial, sans-serif;
     font-weight: 700;
     color: white;
-    font-size: clamp(1.5rem, 2.5vw, 2.0rem);     /* Same size as Runtime title */
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 30px;
-    position: fixed;           /* Completely fixed to viewport */
-    left: 20px;               /* Distance from left edge of screen */
-    top: 300px;               /* Distance from top of screen */
-    z-index: 1000;            /* Higher z-index to appear above legend */
-    height: auto;             /* Don't inherit parent height */
+    width: 60px;
+    margin-right: 20px;
+    margin-top: 115px; /* Move the Runtime title up to center with grid */
+    height: 231px; /* Match table height */
 }
 
 .chart-area {
     flex: 1;
     display: flex;
     flex-direction: column;
-    height: 100%;
-    margin-left: 40px;        /* Change this to move entire table horizontally */
+    max-width: 800px; /* Much wider to accommodate square cells */
 }
 
-.table-container {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    width: 100%;
-}
-
-.table-header {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 10px;      /* Controls gap between X-axis title and table+labels */
-}
-
-.x-axis-label {
-    text-align: center;
+.genre-title {
     font-family: 'Glacial Indifference', Arial, sans-serif;
     font-weight: 700;
     color: white;
-    font-size: clamp(1.3rem, 2vw, 1.5rem);
-    margin-bottom: 60px;      /* Change this to move ONLY the title up/down */
-    margin-left: 100px;
-    width: 420px;
-}
-
-.table-with-labels {
-    display: flex;
-    flex-direction: column;
-    margin-top: -50px;        /* Change this to move runtime labels + table together */
-}
-
-.runtime-labels {
-    margin-left: 100px;       /* Offset to align with table columns */
-    display: flex;
-    flex-direction: row;
-    gap: 0;
-    margin-bottom: 5px;       /* Small gap between runtime labels and table */
-}
-
-.table-content {
-    display: flex;
-    align-items: flex-start;
-}
-
-.runtime-label {
-    font-family: 'Glacial Indifference', Arial, sans-serif;
-    font-weight: 400;
-    color: white;
-    font-size: clamp(0.7rem, 1.2vw, 1rem);
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
     text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 60px;
-    height: 35px;
-    border: none;
-    box-sizing: border-box;
+    margin-bottom: 25px;
 }
 
-.genre-labels {
-    display: flex;
-    flex-direction: column;
-    margin-right: 15px;
-    width: 85px;
+.genre-labels-container {
+    position: relative;
+    align-items: center;
+    height: 60px;
+    margin-bottom: -5px; /* Move genre titles closer to table while still above original position */
+    padding-left: 60px; /* Space for runtime labels */
 }
 
 .genre-label {
     font-family: 'Glacial Indifference', Arial, sans-serif;
     font-weight: 400;
     color: white;
-    font-size: clamp(0.7rem, 1.3vw, 1.1rem);
-    text-align: right;
-    padding: 2px 8px;
-    height: 60px;
+    font-size: clamp(0.7rem, 1.1vw, 0.9rem);
+    transform: rotate(-45deg);
+    transform-origin: left bottom;
+    white-space: nowrap;
+    text-align: left;
+    min-width: 20px;
+    position: absolute;
+    top: 50%;
+    transform-origin: left bottom;
+}
+
+/* Manual positioning for each genre - preserves current flexbox space-around positions */
+.genre-label:nth-child(1) { left: 9.95%; } /* Action */
+.genre-label:nth-child(2) { left: 13.85%; } /* Adventure */
+.genre-label:nth-child(3) { left: 18.00%; } /* Animation */
+.genre-label:nth-child(4) { left: 22.65%; } /* Biography */
+.genre-label:nth-child(5) { left: 27.00%; } /* Comedy */
+.genre-label:nth-child(6) { left: 30.90%; } /* Crime */
+.genre-label:nth-child(7) { left: 34.85%; } /* Documentary */
+.genre-label:nth-child(8) { left: 38.85%; } /* Drama */
+.genre-label:nth-child(9) { left: 42.92%; } /* Family */
+.genre-label:nth-child(10) { left: 47.00%; } /* Fantasy */
+.genre-label:nth-child(11) { left: 51.00%; } /* History */
+.genre-label:nth-child(12) { left: 55.00%; } /* Horror */
+.genre-label:nth-child(13) { left: 59.00%; } /* Music */
+.genre-label:nth-child(14) { left: 63.00%; } /* Mystery */
+.genre-label:nth-child(15) { left: 67.25%; } /* Romance */
+.genre-label:nth-child(16) { left: 71.50%; } /* Sci-Fi */
+.genre-label:nth-child(17) { left: 75.75%; } /* Sport */
+.genre-label:nth-child(18) { left: 79.65%; } /* Thriller */
+.genre-label:nth-child(19) { left: 84.09%; } /* War */
+.genre-label:nth-child(20) { left: 88.50%; } /* Western */
+.genre-label:nth-child(21) { left: 92.75%; } /* Short */
+.genre-label:nth-child(22) { left: 96.50%; } /* Reality-TV */
+
+.table-container {
     display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    transform: none;
-    position: static;
+    align-items: flex-start;
+    height: 231px; /* Perfect height for square cells (7 rows * 33px) */
+}
+
+.runtime-labels {
+    display: flex;
+    flex-direction: column;
+    margin-right: 15px;
+    width: 45px;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 100%;
+}
+
+.runtime-label {
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    font-weight: 400;
+    color: white;
+    font-size: clamp(0.7rem, 1.1vw, 0.9rem);
+    text-align: right;
+    padding: 2px;
 }
 
 #data-table {
     border-collapse: collapse;
-    border: 1px solid black;
+    width: 100%;
+    height: 100%;
+    max-width: 726px; /* Width to make perfect squares: 22 * 33px = 726px */
 }
 
 #data-table td {
-    border: 1px solid black;
-    width: 60px;
-    height: 60px;
-    box-sizing: border-box;
+    border: 1px solid #333;
     cursor: pointer;
+    transition: all 0.2s ease;
+    width: 33px; /* Fixed width for perfect squares */
+    height: 33px; /* Fixed height for perfect squares */
+    box-sizing: border-box;
+}
+
+#data-table tr {
+    height: 33px; /* Fixed row height for squares */
 }
 
 #data-table td.selected {
@@ -174,62 +194,144 @@ body {
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
 }
 
-.legend-container {
+#data-table td:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+/* Sidebar (35% width) */
+.sidebar {
+    width: 35%;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 15px 20px;
-    background-color: black;
-    width: 400px;
-    margin: 0 auto 0 180px;          /* Change this line to move horizontally */
+    gap: 10px; /* Reduced gap to move legend closer to chart */
+}
+
+/* Legend Container */
+.legend-container {
+    background-color: black; /* Match the rest of the background */
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: -15px; /* Move legend up */
+    margin-bottom: 0; /* Reset margin-bottom */
 }
 
 .legend-title {
     font-family: 'Glacial Indifference', Arial, sans-serif;
     font-weight: 700;
     color: white;
-    text-align: center;
+    text-align: center; /* Center the legend title */
     margin-bottom: 15px;
-    font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
 }
 
-.legend-circles {
+.legend-items {
     display: flex;
     justify-content: space-between;
-    width: 100%;
-    margin-bottom: 8px;
+    padding: 0 20px; /* Add some padding to center better */
+}
+
+.legend-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px; /* Space between circle and label */
 }
 
 .legend-circle {
-    width: 30px;
-    height: 30px;
+    width: 28px; /* Slightly bigger circles */
+    height: 28px;
     border-radius: 50%;
-}
-
-.legend-labels {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    font-family: 'Glacial Indifference', Arial, sans-serif;
-    font-weight: 400;
-    color: white;
-    font-size: clamp(0.6rem, 1vw, 0.75rem);
-    text-align: center;
+    border: 1px solid #333;
 }
 
 .legend-label {
     text-align: center;
     white-space: nowrap;
-    width: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    font-weight: 400;
+    color: white;
+    font-size: clamp(0.6rem, 1vw, 0.8rem);
+}
+
+/* Counts Table */
+.counts-table-container {
+    flex: 1;
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: 8px;
+    max-height: 245px; /* Height for exactly 5 rows + header (45px header + 5 * 40px rows) */
+    overflow-y: auto; /* Enable scrolling */
+    /* Hide scrollbar but maintain functionality */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+    position: relative; /* For sticky header */
+    margin-top: -15px; /* Align with top of grid table */
+}
+
+/* Hide scrollbar for WebKit browsers */
+.counts-table-container::-webkit-scrollbar {
+    display: none;
+}
+
+.counts-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    table-layout: fixed; /* Fixed layout for consistent row heights */
+}
+
+.counts-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 10; /* Ensure header stays above scrolled content */
+}
+
+.counts-header {
+    color: white;
+    font-weight: 700;
+    text-align: center;
+    padding: 12px;
+    font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+    border: 1px solid white;
+    transition: background-color 0.3s ease;
+    height: 45px; /* Fixed header height */
+    position: sticky;
+    top: 0;
+    background-color: inherit; /* Inherit from parent background */
+}
+
+.counts-table tbody tr {
+    background-color: white; /* Make rows white instead of gray */
+    height: 40px; /* Fixed row height */
+}
+
+.counts-table tbody td {
+    border: 1px solid #333;
+    padding: 8px;
+    color: black;
+    font-size: clamp(0.7rem, 1vw, 0.9rem);
+    vertical-align: middle;
+    height: 40px; /* Fixed cell height */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.movie-title {
+    text-align: left;
+    font-weight: 400;
+    width: 60%;
+}
+
+.movie-views {
+    text-align: right;
+    font-weight: 700;
+    width: 40%;
 }
 
 /* Tooltip styles */
 .tooltip {
     position: fixed;
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.95);
     color: black;
     padding: 8px 12px;
     border-radius: 4px;
@@ -251,7 +353,7 @@ body {
     font-weight: 700;
 }
 
-/* Full-screen intro video styles */
+/* Video Overlay Styles */
 .video-overlay {
     position: fixed;
     top: 0;
@@ -277,86 +379,240 @@ body {
     object-fit: cover;
 }
 
-/* Simple grouping wrapper - change transform to resize grouped elements together */
-.grouped-elements {
-    transform: scale(1);      /* Change this to resize grouped elements */
-}
-
-/* Group just the x-axis elements */
-.grouped-x-axis {
-    transform: scale(1);      /* Change this to resize Runtime title + x-axis labels together */
-}
-
-/* Counts Table Styles */
-.counts-table-container {
-    position: fixed;
-    top: 280px;              /* Align with main table */
-    right: 50px;             /* Decent space from right edge */
-    width: 300px;            /* Fixed width */
-    height: calc(100vh - 320px); /* Match main table height */
-    background-color: rgba(0,0,0,0.8); /* Semi-transparent background for visibility */
-    z-index: 100;
-    overflow-y: auto;        /* Scroll only within this container */
-    border: 2px solid white; /* Temporary border to see if it's there */
-}
-
-.counts-table {
-    width: 100%;
-    border-collapse: collapse;
-    border: 1px solid white;
-    background-color: transparent;
-    font-family: 'Glacial Indifference', Arial, sans-serif;
-}
-
-.counts-header {
-    background-color: #dd0430;
-    color: white;
-    font-weight: 700;
-    text-align: center;
-    padding: 10px;
-    font-size: clamp(0.9rem, 1.2vw, 1.1rem);
-    border: 1px solid white;
-}
-
-.counts-table tbody tr {
-    background-color: rgba(255, 255, 255, 0.85);
-}
-
-.counts-table tbody td {
-    border: 1px solid white;
-    padding: 8px;
-    color: black;
-    font-family: 'Glacial Indifference', Arial, sans-serif;
-    font-size: clamp(0.7rem, 1vw, 0.9rem);
-    vertical-align: top;
-}
-
-.movie-title {
-    text-align: left;
-    font-weight: 400;
-    width: 60%;
-}
-
-.movie-views {
-    text-align: right;
-    font-weight: 700;
-    width: 40%;
-}
-
-.counts-table-container::-webkit-scrollbar {
-    width: 8px;
-}
-
-.counts-table-container::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.1);
-}
-
-.counts-table-container::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 4px;
-}
-
 /* Hide main content initially */
 body.video-playing {
     overflow: hidden;
+}
+
+/* Detail Section */
+.detail-section {
+    margin-top: -200px;
+    margin-bottom: 20px;
+    padding: 0 20px;
+    height: 320px;
+    min-height: 320px;
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+}
+
+.detail-titles-container {
+    position: absolute;
+    left: 100px;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.detail-main-title {
+    font-family: 'Netflix-Bold', 'Glacial Indifference', Arial, sans-serif;
+    font-weight: bold;
+    color: white;
+    font-size: clamp(3rem, 8vw, 8rem);
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.detail-spot-number {
+    color: #fd0203;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 5px 10px;
+    border-radius: 5px;
+    position: relative;
+}
+
+.detail-spot-number:hover {
+    background-color: rgba(253, 2, 3, 0.1);
+    box-shadow: 0 0 10px rgba(253, 2, 3, 0.3);
+    transform: scale(1.05);
+}
+
+.detail-spot-number:hover::after {
+    content: "Double-click to jump to rank";
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(255, 255, 255, 0.95);
+    color: black;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    z-index: 1000;
+    font-family: 'Netflix-Light', 'Glacial Indifference', Arial, sans-serif;
+    font-weight: 300;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.detail-category-title {
+    font-family: 'Netflix-Bold', 'Glacial Indifference', Arial, sans-serif;
+    font-weight: bold;
+    color: white;
+    font-size: clamp(1.2rem, 3vw, 3rem);
+    line-height: 1.2;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+.detail-runtime {
+    color: white;
+}
+
+.detail-genre {
+    color: #fd0203;
+}
+
+.detail-stats {
+    position: absolute;
+    left: 100px;
+    top: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: white;
+    width: 300px;
+}
+
+.detail-views, .detail-counts, .detail-budget {
+    font-weight: 700;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 150px;
+    width: 100%;
+    align-items: center;
+}
+
+.stat-number {
+    text-align: left;
+    font-size: 1.5em;
+    color: #fd0203;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-label {
+    text-align: left;
+    font-family: 'Netflix-Light', 'Glacial Indifference', Arial, sans-serif;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.detail-movie-info {
+    position: absolute;
+    right: 15px;
+    top: 0;
+    width: 400px;
+    height: 300px;
+}
+
+.detail-poster {
+    position: absolute;
+    right: 300px;
+    top: 0;
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #333;
+}
+
+.detail-movie-text {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    width: 270px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detail-top-performer {
+    font-family: 'Netflix-Light', 'Glacial Indifference', Arial, sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+    color: #888;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.detail-movie-title {
+    font-family: 'Netflix-Bold', 'Glacial Indifference', Arial, sans-serif;
+    font-weight: bold;
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+    color: white;
+    line-height: 1.2;
+    max-width: 200px;
+    word-wrap: break-word;
+}
+
+.detail-movie-views {
+    font-family: 'Netflix-Light', 'Glacial Indifference', Arial, sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+    color: #fd0203;
+    margin-top: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .main-layout {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .chart-section, .sidebar {
+        width: 100%;
+    }
+    
+    .chart-section {
+        min-height: 400px;
+        padding-right: 0;
+    }
+    
+    .chart-area {
+        max-width: 100%;
+    }
+    
+    #data-table {
+        max-width: 100%;
+    }
+    
+    .genre-label {
+        font-size: 0.7rem;
+        transform: rotate(30deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .main-title {
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+    }
+    
+    .genre-label {
+        font-size: 0.6rem;
+        transform: rotate(25deg);
+    }
+    
+    .legend-circle {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .chart-section {
+        flex-direction: column;
+    }
+    
+    .y-axis-label {
+        writing-mode: horizontal-tb;
+        transform: none;
+        width: auto;
+        margin-right: 0;
+        margin-bottom: 10px;
+        text-align: center;
+    }
 }
